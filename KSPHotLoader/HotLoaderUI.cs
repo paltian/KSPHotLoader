@@ -1,3 +1,5 @@
+using System;
+using System.IO;
 using KSP.UI.Screens;
 using UnityEngine;
 
@@ -130,7 +132,7 @@ namespace KSPHotLoader
 
             if (iconTexture == null)
             {
-                iconTexture = BuildIconTexture();
+                iconTexture = LoadToolbarIconTexture();
             }
 
             toolbarButton = ApplicationLauncher.Instance.AddModApplication(
@@ -177,6 +179,31 @@ namespace KSPHotLoader
             {
                 toolbarButton.SetFalse(false);
             }
+        }
+
+        private static Texture2D LoadToolbarIconTexture()
+        {
+            try
+            {
+                string iconPath = Path.Combine(KSPUtil.ApplicationRootPath, "GameData/KSPHotLoader/Textures/icon.png");
+                if (File.Exists(iconPath))
+                {
+                    byte[] bytes = File.ReadAllBytes(iconPath);
+                    Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, true);
+                    if (ImageConversion.LoadImage(tex, bytes, false))
+                    {
+                        tex.filterMode = FilterMode.Bilinear;
+                        tex.wrapMode = TextureWrapMode.Clamp;
+                        return tex;
+                    }
+                    Destroy(tex);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("[KSPHotLoader] Could not load toolbar icon PNG, using fallback: " + ex.Message);
+            }
+            return BuildIconTexture();
         }
 
         private static Texture2D BuildIconTexture()

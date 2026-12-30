@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/ksphotloader-banner.png" alt="KSPHotLoader — Live Mod Hot-Reload for KSP 1.12" width="100%"/>
+</p>
+
 # KSPHotLoader
 
 Generic live hot-reloading development mod loader for Kerbal Space Program (1.12.x).
