@@ -19,7 +19,7 @@ Generic live hot-reloading development mod loader for Kerbal Space Program (1.12
    ```
 3. Before each `Assembly.Load(byte[])`, `KSPHotLoader` rewrites the assembly name and MVID in memory via KSP's bundled `Mono.Cecil` (`<Name>_hot1`, `<Name>_hot2`, …) so Unity's Mono runtime and `ScriptingManager` instantiate the freshly compiled code instead of returning the cached first revision.
 4. `KSPHotLoader` manages both `once = true` bootstrap addons and scene-specific `[KSPAddon]` lifecycles across scene transitions, automatically dismisses open `PopupDialog`s, unpatches Harmony patches belonging to the old assembly, and reloads the new build in ~15–20 ms.
-5. Click the **HR** toolbar button (or press `RightShift + F10`) to open the control window, manually trigger reloads, or toggle `Auto-Reload on file change`.
+5. Click the **HR** toolbar button to open the control window (status, manual per-mod reload, `Auto-Reload on file change`), or press `RightShift + F10` (`LeftAlt + F10` on Windows) anytime to **Reload All** directly.
 
 ## Important notes & limitations
 - **Dev tool only:** Mono cannot unload assemblies from the main `AppDomain`, so each reload stays in memory until KSP restarts (fine for dozens of dev iterations, not meant for regular gameplay distribution).

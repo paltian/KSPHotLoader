@@ -43,8 +43,7 @@ namespace KSPHotLoader
             }
             if ((Input.GetKey(KeyCode.RightShift) || Input.GetKey(KeyCode.LeftAlt)) && Input.GetKeyDown(mgr.ToggleKey))
             {
-                visible = !visible;
-                SyncToolbarToggle();
+                mgr.ReloadConfigAndMods();
             }
         }
 
@@ -107,7 +106,7 @@ namespace KSPHotLoader
 
             GUILayout.Space(4f);
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Reload All"))
+            if (GUILayout.Button("Reload All (RShift+" + mgr.ToggleKey + ")"))
             {
                 mgr.ReloadConfigAndMods();
             }
